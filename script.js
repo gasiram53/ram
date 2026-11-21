@@ -1,5 +1,61 @@
 document.documentElement.classList.add("js");
 
+window.addEventListener("load", () => {
+    window.setTimeout(() => {
+        document.getElementById("loader")?.remove();
+    }, 450);
+});
+
+const header = document.querySelector("#header");
+const menuButton = document.querySelector("#menu-button");
+const navLinks = document.querySelector("#nav-links");
+
+window.addEventListener("scroll", () => {
+    header?.classList.toggle("header-scrolled", window.scrollY > 24);
+}, { passive: true });
+
+menuButton?.addEventListener("click", () => {
+    const open = navLinks?.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(Boolean(open)));
+    menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuButton.textContent = open ? "×" : "☰";
+});
+
+navLinks?.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton?.setAttribute("aria-expanded", "false");
+        if (menuButton) menuButton.textContent = "☰";
+    });
+});
+
+const roleElement = document.querySelector("#typed-role");
+if (roleElement && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const roles = ["Full-Stack Developer", "Python Developer", "Creative Coder"];
+    let roleIndex = 0;
+    window.setInterval(() => {
+        roleIndex = (roleIndex + 1) % roles.length;
+        roleElement.animate(
+            [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
+            { duration: 350, easing: "ease-out" }
+        );
+        roleElement.textContent = roles[roleIndex];
+    }, 2600);
+}
+
+const observedSections = document.querySelectorAll("main section[id]");
+if ("IntersectionObserver" in window) {
+    const activeObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks?.querySelectorAll("a").forEach(link => {
+                link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+            });
+        });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    observedSections.forEach(section => activeObserver.observe(section));
+}
+
 const revealItems = document.querySelectorAll(".reveal, .card, .project");
 
 if ("IntersectionObserver" in window) {
@@ -73,7 +129,7 @@ document.querySelectorAll("[data-filter]").forEach(button => {
     });
 });
 
-const contactForm = document.querySelector("[data-contact-form]");
+const contactForm = document.querySelector("#contact-form") || document.querySelector("[data-contact-form]");
 
 if (contactForm) {
     contactForm.addEventListener("submit", event => {
@@ -82,6 +138,8 @@ if (contactForm) {
         if (!contactForm.reportValidity()) {
             return;
         }
+        const statusElement = document.querySelector("#form-status");
+        if (statusElement) statusElement.textContent = "Opening your email application...";
 
         const formData = new FormData(contactForm);
         const subject = encodeURIComponent(formData.get("subject").toString());
