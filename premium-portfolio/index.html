@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070711">
-  <meta name="description" content="Gasiram Pangi — MCA student and Python full-stack developer portfolio featuring Flask, MySQL, web applications, and selected projects.">
-  <meta property="og:title" content="Gasiram Pangi | Python Full-Stack Developer">
-  <meta property="og:description" content="Explore projects, skills, education, resume, and contact information for Gasiram Pangi.">
+  <meta name="description" content="Gasiram P. is an MCA graduate, Python developer, full-stack developer and data analyst creating modern software and meaningful insights.">
+  <meta property="og:title" content="Gasiram P. | Developer Portfolio">
+  <meta property="og:description" content="MCA Graduate | Python Developer | Full Stack Developer | Data Analyst">
   <meta property="og:type" content="website">
-  <title>Gasiramportfolio</title>
+  <meta property="og:image" content="assets/images/profile.jpg">
+  <title>gasiramPortfolio</title>
+  <link rel="preload" href="assets/images/profile.jpg" as="image" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link href="assets/css/variables.css" rel="stylesheet">
   <link href="assets/css/reset.css" rel="stylesheet">
   <link href="assets/css/typography.css" rel="stylesheet">
@@ -23,235 +24,140 @@
   <link href="assets/css/animations.css" rel="stylesheet">
   <link href="assets/css/responsive.css" rel="stylesheet">
 </head>
-<body>
-  <div class="page-loader" id="page-loader" aria-label="Loading portfolio"><div class="loader-orb"></div></div>
-  <div class="scroll-progress" id="scroll-progress"></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
+<body class="home-page" data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <canvas id="particles" aria-hidden="true"></canvas>
 
   <header class="floating-header" id="header">
     <nav class="floating-nav" aria-label="Primary navigation">
-      <a class="nav-brand" href="#home" aria-label="Gasiram Pangi, home"><span>GP</span><b>Gasiram.</b></a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation"><i class="bi bi-list"></i></button>
-      <div class="nav-menu" id="nav-menu">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-
-        <a href="#contact">Contact</a>
+      <a class="nav-brand" href="#home" aria-label="Gasiram P., home">
+        <span aria-hidden="true">GP</span><b>GASIRAM P.</b>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      <div class="nav-menu" id="nav-menu" aria-hidden="false">
+        <a href="#home" data-page="home" class="active" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
       </div>
-      <a class="nav-resume" href="assets/resume/resume.pdf" download><span>Download Resume</span><i class="bi bi-download"></i></a>
+      <a class="nav-resume" href="assets/resume/resume.pdf" download>
+        <span>Download Resume</span><i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+      </a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero-section" id="home">
+  <main id="main">
+    <section class="hero-section" id="home" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
       <div class="hero-grid">
-        <div class="hero-copy" data-aos="fade-up">
-          <div class="availability"><span class="availability-dot"></span>Available for Opportunities</div>
-          <p class="hero-kicker">HELLO, I'M</p>
-          <h1>GASI RAM<br><span>PANGI</span></h1>
-          <p class="hero-role">MCA STUDENT <i></i> PYTHON FULL-STACK DEVELOPER</p>
-          <div class="typed-line">I build as a <span id="typed-role">Python Developer</span><b></b></div>
-          <p class="hero-description">I build modern, scalable and user-focused web applications by combining clean code, creative design and innovative technology.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Explore My Work <i class="bi bi-arrow-down-right"></i></a>
-            <a class="button button-ghost" href="assets/resume/resume.pdf" download>Download My Resume <i class="bi bi-download"></i></a>
-          </div>
-          <div class="hero-metrics" aria-label="Professional focus">
-            <div><strong>Python</strong><span>Primary stack</span></div>
-            <div><strong>Full-Stack</strong><span>Web applications</span></div>
-            <div><strong>MCA</strong><span>Currently pursuing</span></div>
-          </div>
-          <div class="hero-social">
-            <a href="https://github.com/gasiram53" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
-            <a href="https://www.linkedin.com/in/gasiram" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            <a href="mailto:gasirampangi53@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
-          </div>
-        </div>
-
-      </div>
-      <a class="scroll-down" href="#about" aria-label="Scroll to About section"><span>Scroll</span><i class="bi bi-arrow-down"></i></a>
-    </section>
-
-    <section class="section about-section" id="about">
-      <div class="section-shell">
-        <div class="section-heading" data-aos="fade-up"><p>01 / About</p><h2>A little about <span>me.</span></h2></div>
-        <div class="about-layout">
-          <div class="about-portrait" data-aos="fade-right">
-            <div class="portrait-index">GP / 01</div>
-            <img src="assets/images/image.jpeg" alt="Gasiram Pangi portrait" loading="lazy">
-            <div class="portrait-caption"><span>Visakhapatnam</span><b>India</b></div>
-          </div>
-          <div class="about-story" data-aos="fade-left">
-            <p class="story-lead">I’m an MCA student who enjoys turning complex problems into clear, practical software.</p>
-            <p>I am passionate about Python, web development and artificial intelligence. I enjoy learning how frontend experiences, backend logic and databases work together to create useful applications.</p>
-            <p>My career objective is to grow as a full-stack developer, contribute to meaningful products and continue strengthening both my technical and problem-solving skills.</p>
-            <div class="strength-list">
-              <span><i class="bi bi-check2"></i> Curious mindset</span>
-              <span><i class="bi bi-check2"></i> Continuous learning</span>
-              <span><i class="bi bi-check2"></i> Practical implementation</span>
+        <div class="hero-content">
+          <div class="hero-copy">
+            <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Welcome to my portfolio</p>
+            <p class="hero-kicker">MCA Graduate <span aria-hidden="true">/</span> Developer <span aria-hidden="true">/</span> Data Analyst</p>
+            <h1 id="hero-title">Hi, I'm<br><span>Gasiram P.</span></h1>
+            <p class="hero-role" aria-label="MCA Graduate, Python Developer, Full Stack Developer and Data Analyst">
+              <span>Python Developer</span><i aria-hidden="true"></i>
+              <span>Full Stack Developer</span><i aria-hidden="true"></i>
+              <span>Data Analyst</span><i aria-hidden="true"></i>
+              <span>MCA Graduate</span>
+            </p>
+            <p class="typed-line">Currently exploring <span id="typed-role" aria-live="off">Python Developer</span><b aria-hidden="true"></b></p>
+            <p class="hero-description">I create modern web applications, develop innovative software solutions, and transform data into meaningful insights.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="projects.html">Explore My Work <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              <a class="button button-ghost" href="assets/resume/resume.pdf" download>Download Resume <i class="bi bi-download" aria-hidden="true"></i></a>
+            </div>
+            <div class="hero-social" aria-label="Social links">
+              <a href="https://github.com/gasiram53" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="bi bi-github" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/gasiram" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
+              </a>
+              <a href="mailto:gasirampangi53@gmail.com" aria-label="Email Gasiram">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+              </a>
+              <span class="social-caption">LET'S CONNECT</span>
             </div>
           </div>
-        </div>
-        <div class="highlight-grid">
-          <article data-aos="fade-up"><span>01</span><i class="bi bi-lightbulb"></i><h3>Problem Solver</h3><p>I break down requirements into structured, maintainable solutions.</p></article>
-          <article data-aos="fade-up" data-aos-delay="100"><span>02</span><i class="bi bi-arrow-repeat"></i><h3>Continuous Learner</h3><p>I actively explore tools and concepts through hands-on practice.</p></article>
-          <article data-aos="fade-up" data-aos-delay="200"><span>03</span><i class="bi bi-stack"></i><h3>Full-Stack Developer</h3><p>I work across interfaces, application logic and relational databases.</p></article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section skills-section" id="skills">
-      <div class="section-shell">
-        <div class="section-heading" data-aos="fade-up"><p>02 / Skills</p><h2>Technical <span>toolkit.</span></h2></div>
-        <div class="skills-dashboard">
-          <article class="skill-panel" data-aos="fade-up">
-            <div class="panel-head"><span>01</span><h3>Programming</h3></div>
-            <div class="skill-row"><i class="bi bi-code-square"></i><b>Python</b><small>Core language</small></div>
-            <div class="skill-row"><i class="bi bi-braces"></i><b>JavaScript</b><small>Web interactions</small></div>
-            <div class="skill-row"><i class="bi bi-database"></i><b>SQL</b><small>Relational queries</small></div>
+          <div class="hero-visual" aria-label="Portrait of Gasiram P. and technology stack">
+            <div class="portrait-aura" aria-hidden="true"></div>
+            <div class="portrait-orbit orbit-one" aria-hidden="true"></div>
+            <div class="portrait-orbit orbit-two" aria-hidden="true"></div>
+            <figure class="portrait-frame">
+              <img src="assets/images/profile.jpg" alt="Gasiram P., developer and data analyst" width="1278" height="1600" fetchpriority="high">
+            </figure>
+          </div>
+        </div>
+
+        <div class="hero-highlights" aria-label="Professional highlights">
+          <article class="highlight-card">
+            <span class="highlight-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+            <div><h2>MCA Graduate</h2><p>Master of Computer Applications</p></div>
+            <i class="bi bi-arrow-up-right highlight-arrow" aria-hidden="true"></i>
           </article>
-          <article class="skill-panel" data-aos="fade-up" data-aos-delay="80">
-            <div class="panel-head"><span>02</span><h3>Frontend</h3></div>
-            <div class="skill-row"><i class="bi bi-filetype-html"></i><b>HTML5</b><small>Semantic structure</small></div>
-            <div class="skill-row"><i class="bi bi-filetype-css"></i><b>CSS3</b><small>Responsive styling</small></div>
+          <article class="highlight-card">
+            <span class="highlight-icon"><i class="bi bi-terminal" aria-hidden="true"></i></span>
+            <div><h2>Python Developer</h2><p>Building thoughtful software</p></div>
+            <i class="bi bi-arrow-up-right highlight-arrow" aria-hidden="true"></i>
           </article>
-          <article class="skill-panel" data-aos="fade-up" data-aos-delay="160">
-            <div class="panel-head"><span>03</span><h3>Backend &amp; Data</h3></div>
-            <div class="skill-row"><i class="bi bi-lightning-charge"></i><b>Python Flask</b><small>Web applications</small></div>
-            <div class="skill-row"><i class="bi bi-database-fill"></i><b>MySQL</b><small>Database design</small></div>
-          </article>
-          <article class="skill-panel" data-aos="fade-up" data-aos-delay="240">
-            <div class="panel-head"><span>04</span><h3>Development Tools</h3></div>
-            <div class="skill-row"><i class="bi bi-code"></i><b>VS Code</b><small>Development environment</small></div>
-            <div class="skill-row"><i class="bi bi-git"></i><b>Git / GitHub</b><small>Version control</small></div>
+          <article class="highlight-card">
+            <span class="highlight-icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
+            <div><h2>Full Stack &amp; Data Analytics</h2><p>Enthusiast</p></div>
+            <i class="bi bi-arrow-up-right highlight-arrow" aria-hidden="true"></i>
           </article>
         </div>
       </div>
-    </section>
-    <section class="section certifications-section" id="certifications">
-      <div class="section-shell">
-        <div class="section-heading" data-aos="fade-up"><p>06 / Certifications</p><h2>Professional <span>credentials.</span></h2></div>
-        <div class="certificate-empty" data-aos="fade-up"><i class="bi bi-award"></i><div><h3>No certificates added yet</h3><p>Add certificate name, issuing organization, completion date and verification link only after verification.</p></div></div>
-      </div>
+      <div class="hero-index" aria-hidden="true"><span>01</span><i></i> PORTFOLIO / 2026</div>
     </section>
 
-
-    <section class="section projects-section" id="projects">
-      <div class="section-shell">
-        <div class="section-heading projects-heading" data-aos="fade-up"><div><p>04 / Selected Work</p><h2>Selected <span>projects.</span></h2></div><div class="project-filters" role="group" aria-label="Filter projects"><button class="active" type="button" data-filter="all">All</button><button type="button" data-filter="web">Web</button><button type="button" data-filter="analytics">Analytics</button></div></div>
-        <div class="project-list">
-          <article class="project-featured" data-category="web" data-aos="fade-up">
-            <div class="project-media"><img src="assets/images/project-hospital.jpg" alt="City Care Hospital Management System preview" loading="lazy"><span class="project-number">01</span></div>
-            <div class="project-info"><p class="project-type">Management System</p><h3>City Care Hospital<br><span>Management System</span></h3><p>A web-based hospital management application for managing patients, doctors, appointments, billing and administrative operations.</p><div class="feature-pills"><span>Patient records</span><span>Appointments</span><span>Administration</span></div><div class="tech-pills"><span>Python</span><span>Flask</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><button type="button" disabled>Live Demo <i class="bi bi-arrow-up-right"></i></button><button type="button" disabled>GitHub <i class="bi bi-github"></i></button></div></div>
-          </article>
-          <article class="project-featured" data-category="web" data-aos="fade-up">
-            <div class="project-info"><p class="project-type">Social Application</p><h3>Pixora — Social<br><span>Media Platform</span></h3><p>An Instagram-inspired social networking platform featuring authentication, posts, uploads, stories, likes, comments and messaging.</p><div class="feature-pills"><span>Authentication</span><span>Social posts</span><span>Interactions</span></div><div class="tech-pills"><span>Python</span><span>Flask</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><button type="button" disabled>Live Demo <i class="bi bi-arrow-up-right"></i></button><a href="https://github.com/gasiram53/hello_pixora" target="_blank" rel="noopener noreferrer">GitHub <i class="bi bi-github"></i></a></div></div>
-            <div class="project-media"><img src="assets/images/pixora.png" alt="Pixora Social Media Web Application preview" loading="lazy"><span class="project-number">02</span></div>
-          </article>
-          <article class="project-featured" data-category="web" data-aos="fade-up">
-            <div class="project-media"><img src="assets/images/library.png" alt="Library Management System dashboard preview" loading="lazy"><span class="project-number">03</span></div>
-            <div class="project-info"><p class="project-type">Management System</p><h3>Library<br><span>Management System</span></h3><p>A full-stack library application for organizing books, member records, issue and return transactions, categories and usage reports.</p><div class="feature-pills"><span>Book catalog</span><span>Member records</span><span>Issue / return</span></div><div class="tech-pills"><span>Python</span><span>Flask</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><button type="button" disabled>Live Demo <i class="bi bi-arrow-up-right"></i></button><button type="button" disabled>GitHub <i class="bi bi-github"></i></button></div></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section experience-section" id="experience">
-      <div class="section-shell">
-        <div class="section-heading" data-aos="fade-up"><p>03 / Journey</p><h2>Learning journey &amp; <span>project experience.</span></h2></div>
-        <div class="timeline">
-          <article data-aos="fade-right"><div class="timeline-dot"></div><p class="timeline-meta">ONGOING · ACADEMIC PROJECTS</p><h3>Full-Stack Project Development</h3><p>Building practical web applications with Python, Flask, MySQL and responsive frontend technologies.</p></article>
-          <article data-aos="fade-right" data-aos-delay="80"><div class="timeline-dot"></div><p class="timeline-meta">ONGOING · MCA STUDIES</p><h3>Master of Computer Applications</h3><p>Strengthening computing fundamentals while applying concepts through project-based learning.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section education-section" id="education">
-      <div class="section-shell">
-        <div class="section-heading" data-aos="fade-up"><p>05 / Education</p><h2>Academic <span>timeline.</span></h2></div>
-        <div class="education-grid">
-          <article data-aos="fade-up"><span class="education-year">IN PROGRESS</span><div class="education-icon"><i class="bi bi-mortarboard"></i></div><p>Master's Degree</p><h3>Master of Computer Applications</h3><b>College / University:Dr. B. R. Ambedkar University, Srikakulam</b><small>Academic year: 2025-2027 · CGPA / Percentage:Currently Pursuing</small></article>
-          <article data-aos="fade-up" data-aos-delay="100"><span class="education-year">COMPLETED</span><div class="education-icon"><i class="bi bi-book"></i></div><p>Bachelor's Degree</p><h3>Bachelor's Degree</h3><b>College / University: Dr. B. R. Ambedkar Open University </b><small>Academic year: 2021-2024· CGPA / Percentage: 7.68</small></article>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="section services-section" id="services">
-      <div class="section-shell">
-        <div class="section-heading" data-aos="fade-up"><p>07 / Services</p><h2>What I can <span>build.</span></h2></div>
-        <div class="services-grid">
-          <article data-aos="fade-up"><i class="bi bi-window-stack"></i><span>01</span><h3>Full-Stack Web Development</h3><p>Complete web applications with responsive interfaces and connected backend services.</p></article>
-          <article data-aos="fade-up" data-aos-delay="60"><i class="bi bi-lightning-charge"></i><span>02</span><h3>Python Flask Development</h3><p>Maintainable Flask applications, routes and REST API integrations.</p></article>
-          <article data-aos="fade-up" data-aos-delay="120"><i class="bi bi-database-gear"></i><span>03</span><h3>Database Design</h3><p>Structured MySQL schemas, queries and practical data workflows.</p></article>
-          <article data-aos="fade-up" data-aos-delay="180"><i class="bi bi-bar-chart"></i><span>04</span><h3>Business Analytics</h3><p>Clear data analysis and dashboard-focused reporting for informed decisions.</p></article>
-          <article data-aos="fade-up" data-aos-delay="240"><i class="bi bi-browser-chrome"></i><span>05</span><h3>Web Application Development</h3><p>User-focused web applications built around practical project requirements.</p></article>
-          <article data-aos="fade-up" data-aos-delay="300"><i class="bi bi-columns-gap"></i><span>06</span><h3>Dashboard Development</h3><p>Interactive dashboards for organized metrics, reports and analytics.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section resume-section" id="resume">
-      <div class="section-shell resume-layout" data-aos="fade-up">
-        <div><p class="resume-kicker">08 / Resume</p><h2>One page. A complete <span>overview.</span></h2><p>Review my technical focus, project work and academic background in one concise document.</p><div class="resume-actions"><a class="button button-primary" href="assets/resume/resume.pdf" download><i class="bi bi-download"></i> Download PDF</a><a class="button button-ghost" href="assets/resume/resume.pdf" target="_blank" rel="noopener noreferrer"><i class="bi bi-eye"></i> View Resume</a></div></div>
-        <div class="resume-preview"><div class="resume-top"><span>GP</span><b>Gasiram Pangi</b><small>Python Full-Stack Developer</small></div><div class="resume-lines"><i></i><i></i><i></i><i></i><i></i></div><div class="resume-grid-preview"><b></b><b></b><b></b></div></div>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contact">
-      <div class="section-shell contact-layout">
-        <div class="contact-copy" data-aos="fade-right"><p>09 / Contact</p><h2>Let’s work <span>together.</span></h2><p>I’m open to opportunities, collaborations and meaningful software projects.</p><div class="contact-details"><a href="mailto:gasirampangi53@gmail.com"><i class="bi bi-envelope"></i><span><small>Email</small>gasirampangi53@gmail.com</span></a><a href="https://github.com/gasiram53" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i><span><small>GitHub</small>github.com/gasiram53</span></a><a href="https://www.linkedin.com/in/gasiram" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i><span><small>LinkedIn</small>linkedin.com/in/gasiram</span></a><div><i class="bi bi-geo-alt"></i><span><small>Location</small>Visakhapatnam, India</span></div></div></div>
-        <form class="contact-form" id="contact-form" data-aos="fade-left" novalidate>
-          <div class="form-row"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
-          <div class="form-row"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-          <div class="form-row"><label for="subject">Subject</label><input id="subject" name="subject" type="text" required></div>
-          <div class="form-row"><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
-          <button class="button button-primary" type="submit">Send Message <i class="bi bi-send"></i></button>
-          <p class="form-status" id="form-status" aria-live="polite">The form opens your email application. No data is sent without your confirmation.</p>
-        </form>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="section-shell footer-inner">
+      <div class="footer-cta">
+        <div class="footer-cta-copy">
+          <p>Have a project in mind?</p>
+          <h2>Let's build something <span>meaningful.</span></h2>
+        </div>
+        <a class="button button-primary" href="mailto:gasirampangi53@gmail.com?subject=Let's%20build%20something">
+          Get in touch <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>
       <div class="footer-main">
         <div class="footer-brand">
-          <a class="nav-brand" href="#home"><span>GP</span><b>Gasiram.</b></a>
-
+          <a class="nav-brand" href="#home" aria-label="Gasiram P., back to home">
+            <span aria-hidden="true">GP</span><b>GASIRAM P.</b>
+          </a>
+          <p>MCA Graduate · Python Developer · Full Stack Developer · Data Analyst</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <p>Explore</p>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
+          <a href="#home">Home</a>
+          <a href="projects.html">My work</a>
+          <a href="assets/resume/resume.pdf" download>Download resume</a>
         </nav>
         <div class="footer-connect">
           <p>Connect</p>
-          <a href="https://github.com/gasiram53" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> GitHub</a>
-          <a href="https://www.linkedin.com/in/gasiram" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i> LinkedIn</a>
-          <a href="mailto:gasirampangi53@gmail.com"><i class="bi bi-envelope"></i> Email</a>
+          <a href="https://github.com/gasiram53" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
+          <a href="https://www.linkedin.com/in/gasiram" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
+          <a href="mailto:gasirampangi53@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i>Email</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year"></span> Gasiram Pangi</p>
-        <p><span class="footer-status"></span> Available for opportunities</p>
-        <a class="back-top" href="#home" aria-label="Back to top"><i class="bi bi-arrow-up"></i><span>Top</span></a>
+        <p>© <span id="year"></span> Gasiram P.</p>
+        <p><span class="footer-status" aria-hidden="true"></span>Open to opportunities</p>
+        <a class="back-top" href="#home"><i class="bi bi-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
       </div>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="assets/js/projects.js"></script>
   <script src="assets/js/animations.js"></script>
   <script src="assets/js/script.js"></script>
 </body>

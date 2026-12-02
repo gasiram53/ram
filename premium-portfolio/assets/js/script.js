@@ -14,32 +14,48 @@ window.addEventListener("scroll", () => {
 
 const navToggle = document.querySelector("#nav-toggle");
 const navMenu = document.querySelector("#nav-menu");
+const mobileNavigation = window.matchMedia("(max-width: 768px)");
+navMenu?.setAttribute("aria-hidden", String(mobileNavigation.matches));
+
+function closeNavigation() {
+  navMenu?.classList.remove("open");
+  navMenu?.setAttribute("aria-hidden", String(mobileNavigation.matches));
+  navToggle?.setAttribute("aria-expanded", "false");
+  navToggle?.setAttribute("aria-label", "Open navigation");
+  if (navToggle) navToggle.innerHTML = '<i class="bi bi-list"></i>';
+}
+
+if (typeof mobileNavigation.addEventListener === "function") {
+  mobileNavigation.addEventListener("change", closeNavigation);
+} else {
+  mobileNavigation.addListener(closeNavigation);
+}
+
 navToggle?.addEventListener("click", () => {
+  if (!navMenu) return;
   const open = navMenu.classList.toggle("open");
   navToggle.setAttribute("aria-expanded", String(open));
   navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  navMenu.setAttribute("aria-hidden", String(!open));
   navToggle.innerHTML = open ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
 });
 navMenu?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("open");
-    navToggle?.setAttribute("aria-expanded", "false");
-    if (navToggle) navToggle.innerHTML = '<i class="bi bi-list"></i>';
-  });
+  link.addEventListener("click", closeNavigation);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navMenu?.classList.contains("open")) {
+    closeNavigation();
+    navToggle?.focus();
+  }
 });
 
-const sections = document.querySelectorAll("main section[id]");
-if ("IntersectionObserver" in window) {
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navMenu?.querySelectorAll("a").forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-      });
-    });
-  }, { rootMargin: "-35% 0px -55% 0px" });
-  sections.forEach((section) => sectionObserver.observe(section));
-}
+const activePage = document.body.dataset.page;
+navMenu?.querySelectorAll("a[data-page]").forEach((link) => {
+  const active = link.dataset.page === activePage;
+  link.classList.toggle("active", active);
+  if (active) link.setAttribute("aria-current", "page");
+  else link.removeAttribute("aria-current");
+});
 
 const revealTargets = document.querySelectorAll(
   ".section-heading, .highlight-grid article, .skill-panel, .timeline article, .project-featured, .education-grid article, .services-grid article"
@@ -126,26 +142,40 @@ if (window.matchMedia("(pointer:fine)").matches) {
 }
 
 const contactForm = document.querySelector("#contact-form");
+contactForm?.querySelectorAll("[required]").forEach((field) => {
+  field.addEventListener("input", () => {
+    if (field.checkValidity()) {
+      field.classList.remove("invalid");
+      field.setAttribute("aria-invalid", "false");
+    }
+  });
+});
+
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const status = document.querySelector("#form-status");
   let valid = true;
+  let firstInvalidField;
   contactForm.querySelectorAll("[required]").forEach((field) => {
     const fieldValid = field.checkValidity();
     field.classList.toggle("invalid", !fieldValid);
+    field.setAttribute("aria-invalid", String(!fieldValid));
+    if (!fieldValid && !firstInvalidField) firstInvalidField = field;
     valid = valid && fieldValid;
   });
   if (!valid) {
     status.textContent = "Please complete all fields with valid information.";
     status.className = "form-status error";
+    firstInvalidField?.focus();
     return;
   }
   const data = new FormData(contactForm);
-  status.textContent = "Opening your email application...";
+  status.textContent = "Your email application should open. Review the message and send it there.";
   status.className = "form-status";
   const subject = encodeURIComponent(data.get("subject"));
   const body = encodeURIComponent(`Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`);
   window.location.href = `mailto:gasirampangi53@gmail.com?subject=${subject}&body=${body}`;
 });
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();

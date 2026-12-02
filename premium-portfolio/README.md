@@ -1,55 +1,69 @@
-# Gasiram Pangi — Premium Portfolio
+# Gasiram P. — Personal Portfolio
+
+A responsive, static portfolio for showcasing software development and data analytics work. The site uses HTML, CSS, vanilla JavaScript, Bootstrap 5 styles and local image assets; it does not require a build step or backend.
+
+## Pages
+
+- `index.html` — Home and profile
+- `about.html` — About
+- `skills.html` — Technical skills
+- `projects.html` — Featured projects and filters
+- `education.html` — Education, certifications and achievements
+- `contact.html` — Contact details and email form
 
 ## Run locally
 
-From the repository folder, start any static server:
+From the repository root, start a static server:
 
-```bash
+```powershell
 python -m http.server 4173
 ```
 
-Open `http://localhost:4173/premium-portfolio/`.
+Open [http://localhost:4173/premium-portfolio/](http://localhost:4173/premium-portfolio/). You can also open `premium-portfolio/index.html` directly, but a local server is recommended for consistent PDF downloads and browser behavior.
 
-You can also open `premium-portfolio/index.html` directly, though a local server is recommended for downloads and browser compatibility.
+In VS Code, open `premium-portfolio/index.html` and choose **Open with Live Server** if that extension is installed.
 
-## VS Code setup
+## Project structure
 
-1. Open this project folder in VS Code.
-2. Install the **Live Server** extension.
-3. Open `premium-portfolio/index.html`.
-4. Right-click in the editor and select **Open with Live Server**.
+```text
+premium-portfolio/
+├── index.html
+├── about.html
+├── skills.html
+├── projects.html
+├── education.html
+├── contact.html
+├── assets/
+│   ├── css/       # Tokens, layout, components, animation and responsive rules
+│   ├── images/    # Profile, project previews and dashboard illustration
+│   ├── js/        # Navigation, project filters and motion
+│   └── resume/    # Downloadable resume PDF
+└── README.md
+```
 
-## Replace editable placeholders
+## Update portfolio content
 
-- Profile: `assets/images/profile.jpg`
-- Hospital preview: `assets/images/project-hospital.jpg`
-- Pixora preview: `assets/images/project-pixora.jpg`
-- Sales preview: `assets/images/project-sales.jpg`
-- Resume: `assets/resume/resume.pdf`
-- Institution names, academic years, CGPA and certificate details can be edited in `index.html`.
-- GitHub and LinkedIn links are already configured.
+- Replace `assets/images/profile.jpg` with the preferred hero photo. Keep the image subject centered for the portrait crop.
+- Project titles, descriptions, technologies, education details, social links and contact information are editable in `index.html`.
+- Project preview images are `assets/images/pixora.png`, `assets/images/library.png` and `assets/images/project-analytics.svg`.
+- Replace `assets/resume/resume.pdf` to update the downloadable CV.
+- Add certifications and achievements to the credentials section only when the details are verified.
+- Skill cards intentionally show no proficiency percentages.
+- Repository/demo actions are only linked when a real destination is configured. Add verified project URLs in `index.html` when available.
 
-## Contact form
+## Contact form behavior
 
-The included form validates all fields and opens the visitor's configured email application with the entered details. It does not claim server delivery or display a false success message. To receive submissions directly, connect it to Formspree, Netlify Forms, EmailJS, or a Flask endpoint.
+The static form validates the visitor's entries and opens their configured email application with a prefilled message to `gasirampangi53@gmail.com`. It does not submit data to a server or show a false delivery confirmation. To accept submissions directly, implement and secure a Flask endpoint, then connect it to the form.
 
-## Deployment
+## Deploy
 
 ### GitHub Pages
 
-1. Commit and push the project to GitHub.
+1. Push the repository to GitHub.
 2. Open **Settings → Pages**.
-3. Select the `main` branch and `/ (root)` folder.
-4. Save and wait for GitHub Pages to publish the site.
-
-The root `index.html` redirects to `premium-portfolio/index.html`.
+3. Select the `main` branch and `/ (root)` folder, then save.
+4. Configure the Pages workflow to publish the `premium-portfolio` directory.
 
 ### Netlify
 
-1. Create a Netlify account.
-2. Drag the repository folder into Netlify Deploys or connect the GitHub repository.
-3. Use no build command and set the publish directory to `premium-portfolio`.
-
-## Optional Flask integration
-
-The static form is intentional and requires no backend. If server-side delivery is needed, create a Flask `/contact` endpoint, validate server-side fields, enforce spam protection such as a CSRF token or reCAPTCHA, and submit via `fetch()` from `assets/js/script.js`.
+Deploy the repository with no build command and set the publish directory to `premium-portfolio`.

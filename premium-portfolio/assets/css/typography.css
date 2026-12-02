@@ -5,11 +5,14 @@ p {
   margin-top: 0;
 }
 
+.section-heading h1,
 .section-heading h2,
 .hero-copy h1,
 .about-story .story-lead,
+.project-info h2,
 .project-info h3,
 .resume-layout h2,
+.contact-copy h1,
 .contact-copy h2 {
   font-family: "Space Grotesk", sans-serif;
 }
@@ -22,6 +25,7 @@ p {
   line-height: 0.82;
 }
 
+.section-heading h1,
 .section-heading h2 {
   max-width: 820px;
   margin: 0;

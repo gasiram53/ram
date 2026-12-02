@@ -13,15 +13,14 @@ html {
 }
 
 body {
-  min-width: 320px;
   margin: 0;
   overflow-x: hidden;
   background-color: var(--bg-primary);
   background-image:
-    linear-gradient(rgba(7, 7, 17, .58), rgba(9, 9, 20, .68)),
-    url("../images/profile.jpg");
-  background-position: center;
-  background-size: cover;
+    radial-gradient(circle at 82% 18%, rgba(139, 92, 246, .09), transparent 24rem),
+    radial-gradient(circle at 12% 72%, rgba(99, 102, 241, .06), transparent 22rem);
+  background-position: top left;
+  background-size: 100% 100%;
   background-repeat: no-repeat;
   background-attachment: fixed;
   color: var(--text-primary);
