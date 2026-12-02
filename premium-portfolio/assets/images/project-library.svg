@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17172f"/>
+      <stop offset="1" stop-color="#090914"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="820" fill="url(#bg)"/>
+  <circle cx="1020" cy="130" r="220" fill="#8b5cf6" opacity=".10"/>
+  <rect x="55" y="55" width="1090" height="710" rx="24" fill="#10101f" stroke="#2d2d4b"/>
+  <rect x="55" y="55" width="1090" height="72" rx="24" fill="#151529"/>
+  <circle cx="92" cy="91" r="9" fill="#ec4899"/>
+  <circle cx="118" cy="91" r="9" fill="#8b5cf6"/>
+  <circle cx="144" cy="91" r="9" fill="#6366f1"/>
+  <text x="185" y="100" fill="#f7f7fc" font-family="Arial, sans-serif" font-size="28" font-weight="700">Library Management</text>
+  <rect x="55" y="127" width="220" height="638" fill="#121224"/>
+  <rect x="82" y="166" width="166" height="46" rx="10" fill="url(#accent)" opacity=".92"/>
+  <text x="115" y="196" fill="#fff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Dashboard</text>
+  <g fill="#9d9daf" font-family="Arial, sans-serif" font-size="16">
+    <text x="115" y="260">Books</text>
+    <text x="115" y="320">Members</text>
+    <text x="115" y="380">Issue / Return</text>
+    <text x="115" y="440">Categories</text>
+    <text x="115" y="500">Reports</text>
+  </g>
+  <text x="320" y="186" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="700">Library Overview</text>
+  <g>
+    <rect x="320" y="220" width="238" height="118" rx="16" fill="#17172c" stroke="#303050"/>
+    <text x="345" y="258" fill="#9696aa" font-family="Arial, sans-serif" font-size="15">Total Books</text>
+    <text x="345" y="310" fill="#fff" font-family="Arial, sans-serif" font-size="34" font-weight="700">2,480</text>
+    <rect x="589" y="220" width="238" height="118" rx="16" fill="#17172c" stroke="#303050"/>
+    <text x="614" y="258" fill="#9696aa" font-family="Arial, sans-serif" font-size="15">Active Members</text>
+    <text x="614" y="310" fill="#fff" font-family="Arial, sans-serif" font-size="34" font-weight="700">684</text>
+    <rect x="858" y="220" width="238" height="118" rx="16" fill="#17172c" stroke="#303050"/>
+    <text x="883" y="258" fill="#9696aa" font-family="Arial, sans-serif" font-size="15">Issued Today</text>
+    <text x="883" y="310" fill="#fff" font-family="Arial, sans-serif" font-size="34" font-weight="700">42</text>
+  </g>
+  <rect x="320" y="370" width="776" height="326" rx="18" fill="#17172c" stroke="#303050"/>
+  <text x="350" y="414" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="700">Recent Transactions</text>
+  <g font-family="Arial, sans-serif" font-size="16">
+    <text x="350" y="458" fill="#9696aa">Book</text>
+    <text x="680" y="458" fill="#9696aa">Member</text>
+    <text x="910" y="458" fill="#9696aa">Status</text>
+    <path d="M350 476H1066" stroke="#303050"/>
+    <text x="350" y="518" fill="#e8e8f0">Clean Code</text><text x="680" y="518" fill="#c3c3d2">Arjun Rao</text><text x="910" y="518" fill="#64e1ad">Issued</text>
+    <path d="M350 536H1066" stroke="#25253d"/>
+    <text x="350" y="578" fill="#e8e8f0">Data Structures</text><text x="680" y="578" fill="#c3c3d2">Maya Das</text><text x="910" y="578" fill="#a78bfa">Returned</text>
+    <path d="M350 596H1066" stroke="#25253d"/>
+    <text x="350" y="638" fill="#e8e8f0">Database Systems</text><text x="680" y="638" fill="#c3c3d2">Neha Patel</text><text x="910" y="638" fill="#64e1ad">Issued</text>
+  </g>
+</svg>
